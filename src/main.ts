@@ -1,4 +1,5 @@
 import GitHub from "./GitHub";
+import Gog from "./Gog";
 import Hackage from "./Hackage";
 import Site from "./Site";
 import StackExchange from "./StackExchange";
@@ -19,6 +20,15 @@ function detect(): Site | undefined {
   // Hackage
   if (window.location.hostname === "hackage.haskell.org") {
     return new Hackage();
+  }
+
+  // GOG.comのユーザページ
+  // ゲーム一覧などの下位のページには年月の表示が無いので、プロフィールだけを対象にします。
+  if (
+    window.location.hostname === "www.gog.com" &&
+    /^\/u\/[^/]+\/?$/.test(window.location.pathname)
+  ) {
+    return new Gog();
   }
 
   // 即座にわかる範囲のメジャーなStack Exchangeドメイン

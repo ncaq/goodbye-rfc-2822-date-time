@@ -2,6 +2,7 @@ import GitHub from "./GitHub";
 import Hackage from "./Hackage";
 import Site from "./Site";
 import StackExchange from "./StackExchange";
+import Wikidot from "./Wikidot";
 
 /**
  * サイトを検知します。
@@ -19,6 +20,17 @@ function detect(): Site | undefined {
   // Hackage
   if (window.location.hostname === "hackage.haskell.org") {
     return new Hackage();
+  }
+
+  // Wikidot
+  // 独自ドメインのサイトは、Wikidotが全ページで読み込むスクリプトから判断します。
+  if (
+    window.location.hostname === "wikidot.com" ||
+    window.location.hostname.endsWith(".wikidot.com") ||
+    document.querySelector('script[src*="/common--javascript/WIKIDOT."]') !=
+      null
+  ) {
+    return new Wikidot();
   }
 
   // 即座にわかる範囲のメジャーなStack Exchangeドメイン

@@ -1,5 +1,5 @@
-import dayjs from "dayjs";
 import Site from "./Site";
+import { formatDateTime, parseDateTime } from "./format";
 
 /** [Hot Questions - Stack Exchange](https://stackexchange.com/) */
 export default class StackExchange extends Site {
@@ -12,9 +12,9 @@ export default class StackExchange extends Site {
         if (title == null) {
           return;
         }
-        const parsed = dayjs(title);
-        if (parsed.isValid()) {
-          relativeTime.innerText = parsed.format("lll");
+        const parsed = parseDateTime(title);
+        if (parsed != null) {
+          relativeTime.innerText = formatDateTime(parsed, "lll");
         }
       }
     });
@@ -26,9 +26,9 @@ export default class StackExchange extends Site {
           if (t == null) {
             return;
           }
-          const parsed = dayjs(t);
-          if (parsed.isValid()) {
-            relativeTime.innerText = parsed.format("lll");
+          const parsed = parseDateTime(t);
+          if (parsed != null) {
+            relativeTime.innerText = formatDateTime(parsed, "lll");
           }
         }
       },

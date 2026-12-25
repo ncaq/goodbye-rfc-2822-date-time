@@ -43,9 +43,9 @@ In this way, the extension eliminates confusion about the notation of date and t
 * [Firefox](https://addons.mozilla.org/firefox/addon/goodbye-rfc-2822-date-time/)
 * [Chrome](https://chrome.google.com/webstore/detail/goodbye-rfc-2822-date-tim/ncpepaiocdmmmonbikofmggdphoheoge)
 
-# Use library mainly
+# Use API mainly
 
-[Day.js](https://day.js.org/)
+[Intl.DateTimeFormat](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)
 
 # How to build and package(required by Mozilla)
 

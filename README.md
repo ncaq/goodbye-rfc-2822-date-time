@@ -37,6 +37,7 @@ In this way, the extension eliminates confusion about the notation of date and t
 * [GitHub](https://github.com/)
 * [Stack Overflow like sites](https://stackexchange.com/sites)
 * [Hackage](https://hackage.haskell.org/)
+* [crates.io](https://crates.io/)
 
 # Distribution
 

@@ -1,3 +1,4 @@
+import CratesIo from "./CratesIo";
 import GitHub from "./GitHub";
 import Hackage from "./Hackage";
 import Site from "./Site";
@@ -19,6 +20,11 @@ function detect(): Site | undefined {
   // Hackage
   if (window.location.hostname === "hackage.haskell.org") {
     return new Hackage();
+  }
+
+  // crates.io
+  if (window.location.hostname === "crates.io") {
+    return new CratesIo();
   }
 
   // 即座にわかる範囲のメジャーなStack Exchangeドメイン

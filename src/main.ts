@@ -1,5 +1,6 @@
 import GitHub from "./GitHub";
 import Hackage from "./Hackage";
+import Medium from "./Medium";
 import Site from "./Site";
 import StackExchange from "./StackExchange";
 
@@ -19,6 +20,15 @@ function detect(): Site | undefined {
   // Hackage
   if (window.location.hostname === "hackage.haskell.org") {
     return new Hackage();
+  }
+
+  // Medium
+  // 著者のページは`newapplesho.medium.com`のようなサブドメインになります。
+  if (
+    window.location.hostname === "medium.com" ||
+    window.location.hostname.endsWith(".medium.com")
+  ) {
+    return new Medium();
   }
 
   // 即座にわかる範囲のメジャーなStack Exchangeドメイン

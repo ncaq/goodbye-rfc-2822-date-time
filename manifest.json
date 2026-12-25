@@ -27,7 +27,18 @@
 
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "*://github.com/*",
+        "*://gist.github.com/*",
+        "*://hackage.haskell.org/*",
+        "*://*.stackexchange.com/*",
+        "*://*.stackoverflow.com/*",
+        "*://*.serverfault.com/*",
+        "*://*.superuser.com/*",
+        "*://*.askubuntu.com/*",
+        "*://*.mathoverflow.net/*",
+        "*://*.stackapps.com/*"
+      ],
       "js": ["dist/main.js"]
     }
   ]

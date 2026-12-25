@@ -1,5 +1,5 @@
-import dayjs from "dayjs";
 import Site from "./Site";
+import { formatDateTime, parseDateTime } from "./format";
 
 /** [Introduction | Hackage](http://hackage.haskell.org/) */
 export default class Hackage extends Site {
@@ -16,10 +16,10 @@ export default class Hackage extends Site {
             dateTimeElement instanceof HTMLSpanElement &&
             dateTimeElement.textContent
           ) {
-            const parsed = dayjs(dateTimeElement.textContent);
+            const parsed = parseDateTime(dateTimeElement.textContent);
             // 数回呼び出されるからべき等性が保てない
-            if (parsed.isValid()) {
-              dateTimeElement.textContent = parsed.format("llll");
+            if (parsed != null) {
+              dateTimeElement.textContent = formatDateTime(parsed, "llll");
             }
           }
         }

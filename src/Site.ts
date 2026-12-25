@@ -1,18 +1,15 @@
-import dayjs from "dayjs";
-import localizedFormat from "dayjs/plugin/localizedFormat";
-import { defaultLocale } from "./getLocale";
+import { formatDateTime } from "./format";
 
 export default abstract class Site {
   /** 変更を監視しているオブジェクト */
   observers: MutationObserver[] = [];
 
-  /** 生成されたらdayjsの地域設定してコンソールに起動したログを残します。 */
+  /** 生成されたらコンソールに起動したログを残します。 */
   constructor() {
-    dayjs.extend(localizedFormat);
-    // dayjsのグローバル地域設定.
-    dayjs.locale(defaultLocale);
     // eslint-disable-next-line no-console
-    console.log(`goodbye-rfc-2822-date-time: ${dayjs().format("LLLL")}`);
+    console.log(
+      `goodbye-rfc-2822-date-time: ${formatDateTime(new Date(), "LLLL")}`,
+    );
   }
 
   /** 初期化と書き換えの実行。 */

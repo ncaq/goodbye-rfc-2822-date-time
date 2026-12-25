@@ -1,5 +1,5 @@
-import dayjs from "dayjs";
 import Site from "./Site";
+import { formatDateTime, parseDateTime } from "./format";
 
 /**
  * GitHubが自前ライブラリの、
@@ -38,9 +38,9 @@ function replaceCommitTimeliner(): void {
         commitGroupTitle.innerText = commitGroupTitle.innerText.replace(
           /(Commits on )(\w+ \d+, \d+)/,
           (match, p1: string, p2: string) => {
-            const parsed = dayjs(p2, "ll");
-            if (parsed.isValid()) {
-              return p1 + parsed.format("ll");
+            const parsed = parseDateTime(p2);
+            if (parsed != null) {
+              return p1 + formatDateTime(parsed, "ll");
             }
             return match;
           },
@@ -66,9 +66,9 @@ function replaceMilestone(): void {
               .replace(
                 /(\s*Due by )(\w+ \d+, \d+)/,
                 (match, p1: string, p2: string) => {
-                  const parsed = dayjs(p2, "LL");
-                  if (parsed.isValid()) {
-                    return p1 + parsed.format("LL");
+                  const parsed = parseDateTime(p2);
+                  if (parsed != null) {
+                    return p1 + formatDateTime(parsed, "LL");
                   }
                   return match;
                 },

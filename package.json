@@ -2,7 +2,7 @@
   "license": "MIT",
   "scripts": {
     "archive": "git archive HEAD --output=goodbye-rfc-2822-date-time.tar.gz",
-    "build": "ts-node build/locale.ts && parcel build src/main.ts",
+    "build": "parcel build src/main.ts",
     "clean": "git clean -d --interactive -x",
     "fix": "concurrently yarn:fix:*",
     "fix:eslint": "yarn lint:eslint --fix",
@@ -20,9 +20,6 @@
     "last 2 Chrome version",
     "Firefox ESR"
   ],
-  "dependencies": {
-    "dayjs": "^1.11.23"
-  },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^7.12.0",
@@ -34,7 +31,6 @@
     "eslint-plugin-import": "^2.29.1",
     "parcel": "^2.16.3",
     "prettier": "^3.10.1",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "web-ext": "^8.10.0"
   }

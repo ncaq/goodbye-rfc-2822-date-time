@@ -24,12 +24,12 @@ export default abstract class Site {
   /** 全てのページで行う初期監視。 */
   private initListener(): void {
     // AutoPagerizeでページが読み込まれた場合に対応
-    document.body.addEventListener(
-      "AutoPagerize_DOMNodeInserted",
-      () => this.run,
-    );
+    // このイベントは挿入された要素から伝播してきます。
+    // bodyごと差し替えるページ遷移をするサイトではbodyに登録すると遷移で失われるので、
+    // 差し替えられることのないdocumentで待ち受けます。
+    document.addEventListener("AutoPagerize_DOMNodeInserted", this.run);
     // 履歴書き換える系のSPAに効果があるかもしれない(未確認)
-    window.addEventListener("popstate", () => this.run);
+    window.addEventListener("popstate", this.run);
   }
 
   /** ページに変更が入ったら呼び出されます。 */

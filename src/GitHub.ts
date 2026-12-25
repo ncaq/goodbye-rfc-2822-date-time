@@ -108,15 +108,37 @@ export default class GitHub extends Site {
     // どちらもdocumentまで伝播します。
     // `observe`は`run`のたびに呼び直されるので、
     // 取り外す仕組みの無いイベントリスナーはここで一度だけ登録します。
-    document.addEventListener("turbo:load", this.run);
-    document.addEventListener("turbo:frame-load", this.run);
+    document.addEventListener("turbo:load", this.schedule);
+    document.addEventListener("turbo:frame-load", this.schedule);
     super.init();
   }
 
+  /** 書き換えを予約済みで、まだ実行されていないかどうか。 */
+  private scheduled = false;
+
+  /**
+   * 次の描画の直前に書き換えを1回だけ行うように予約します。
+   * ルート要素の子孫全体を監視しているので、
+   * 読み込み中や画面の更新が続く間は通知が立て続けに届きます。
+   * 書き換えは毎回文書全体を走査するため、
+   * 通知のたびに実行せずに1回の描画につき1回にまとめます。
+   * 描画の前には実行されるので、
+   * 書き換える前の表示が画面に出ることはありません。
+   */
+  private schedule = (): void => {
+    if (this.scheduled) {
+      return;
+    }
+    this.scheduled = true;
+    window.requestAnimationFrame(() => {
+      this.scheduled = false;
+      this.run();
+    });
+  };
+
   observe(): void {
     // GitHub固有のobserverを追加します。
-    // 1回の通知に変更が複数まとめられていても書き換えは1回で足ります。
-    const observer = new MutationObserver(this.run);
+    const observer = new MutationObserver(this.schedule);
     this.observers.push(observer);
 
     // Turboはページ遷移でbodyの中身ではなくbody要素そのものを差し替えます。

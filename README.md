@@ -37,6 +37,7 @@ In this way, the extension eliminates confusion about the notation of date and t
 * [GitHub](https://github.com/)
 * [Stack Overflow like sites](https://stackexchange.com/sites)
 * [Hackage](https://hackage.haskell.org/)
+* [phpBB](https://www.phpbb.com/) 3.2 or later forums (e.g. [Gentoo Forums](https://forums.gentoo.org/))
 
 # Distribution
 

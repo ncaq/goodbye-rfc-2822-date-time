@@ -1,5 +1,6 @@
 import GitHub from "./GitHub";
 import Hackage from "./Hackage";
+import PhpBB from "./PhpBB";
 import Site from "./Site";
 import StackExchange from "./StackExchange";
 
@@ -32,6 +33,13 @@ function detect(): Site | undefined {
   ) {
     return new StackExchange();
   }
+
+  // phpBB
+  // 様々なドメインで独自に運用されるので、ホスト名ではなく標準スタイルが出力するbodyのidで判断する
+  if (document.body.id === "phpbb") {
+    return new PhpBB();
+  }
+
   // フッタを解析して判断を下す
   // 割と重いのであまり使いたくない
   const footer = document.getElementsByTagName("footer")[0];

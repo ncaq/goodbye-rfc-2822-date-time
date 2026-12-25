@@ -156,6 +156,11 @@ export default class Medium extends Site {
         }
       }
       textNodes.forEach((textNode) => {
+        // 記事やコメントの編集欄にある文字列は利用者が書いている内容そのものなので、
+        // 書き換えると保存される内容まで変わってしまいます。
+        if (textNode.parentElement?.isContentEditable === true) {
+          return;
+        }
         const converted = convertText(textNode.data, now, languages);
         if (converted !== textNode.data) {
           textNode.data = converted;

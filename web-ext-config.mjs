@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   build: {
     overwriteDest: true,
     filename: "goodbye-rfc-2822-date-time.zip",
@@ -11,7 +11,7 @@ module.exports = {
     "package.json",
     "src",
     "tsconfig.json",
-    "web-ext-config.js",
+    "web-ext-config.mjs",
     "yarn.lock",
   ],
   run: {

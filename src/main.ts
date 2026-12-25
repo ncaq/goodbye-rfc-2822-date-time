@@ -1,3 +1,4 @@
+import Discourse from "./Discourse";
 import GitHub from "./GitHub";
 import Hackage from "./Hackage";
 import Site from "./Site";
@@ -19,6 +20,16 @@ function detect(): Site | undefined {
   // Hackage
   if (window.location.hostname === "hackage.haskell.org") {
     return new Hackage();
+  }
+
+  // Discourseは運営者ごとに独自のドメインで動いているので、
+  // ドメインではなくgeneratorで判断します。
+  const generator = document.querySelector('meta[name="generator"]');
+  if (
+    generator instanceof HTMLMetaElement &&
+    generator.content.startsWith("Discourse ")
+  ) {
+    return new Discourse();
   }
 
   // 即座にわかる範囲のメジャーなStack Exchangeドメイン

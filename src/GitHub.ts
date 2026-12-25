@@ -32,10 +32,14 @@ function replaceRelativeTimes(): void {
 
 /** コミット履歴の区切りに対処します。 */
 function replaceCommitTimeliner(): void {
-  [...document.querySelectorAll(".TimelineItem-body > h2")].forEach(
+  // リポジトリのコミット一覧とPRのコミット履歴の両方で、
+  // 日付の見出しにはこの`data-testid`が付いています。
+  // classはハッシュ付きで変わりやすいので使いません。
+  [...document.querySelectorAll('[data-testid="commit-group-title"]')].forEach(
     (commitGroupTitle) => {
       if (commitGroupTitle instanceof HTMLElement) {
-        commitGroupTitle.innerText = commitGroupTitle.innerText.replace(
+        const before = commitGroupTitle.innerText;
+        const after = before.replace(
           /(Commits on )(\w+ \d+, \d+)/,
           (match, p1: string, p2: string) => {
             const parsed = dayjs(p2, "ll");
@@ -45,6 +49,10 @@ function replaceCommitTimeliner(): void {
             return match;
           },
         );
+        // 変換済みの見出しを書き換えて無駄にDOMを変更しないようにします。
+        if (before !== after) {
+          commitGroupTitle.innerText = after;
+        }
       }
     },
   );
@@ -92,17 +100,20 @@ export default class GitHub extends Site {
 
   observe(): void {
     // GitHub固有のobserverを追加します。
-    const observer = new MutationObserver((mutations): void => {
-      mutations.forEach(() => {
-        this.run();
-      });
+    // `run`は画面全体を書き換えるので、
+    // まとめて通知された変更の数に関わらず1回だけ呼び出します。
+    const observer = new MutationObserver((): void => {
+      this.run();
     });
     this.observers.push(observer);
 
     // GitHubはbody以下全部書き換えてページ遷移することがある(Turbolinks?)のでそれの監視をします。
+    // PRのConversationタブからCommitsタブへの移動のように、
+    // bodyの直下ではなく深い位置の要素だけを差し替える遷移もあるので、
+    // 子孫要素の変更も監視します。
     [...document.getElementsByTagName("body")].forEach((body) => {
       if (body instanceof HTMLElement) {
-        observer.observe(body, { childList: true });
+        observer.observe(body, { childList: true, subtree: true });
       }
     });
   }
